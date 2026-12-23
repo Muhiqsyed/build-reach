@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Build Reach | Dependency review</title>
+<style>:root{font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#1e2730;background:#edf1f5;--ink:#152c3d;--blue:#245e87;--rule:#ced8e2;--muted:#526575;--paper:#fff}
+*{box-sizing:border-box}body{margin:0}.top{background:var(--ink);color:white;padding:24px max(16px,calc((100vw - 1200px)/2));border-bottom:4px solid #467c9c}.top h1{margin:0;font-size:2rem;letter-spacing:-.04em}.top p{margin:5px 0 0;color:#d7e5ee;max-width:800px}.app{max-width:1240px;margin:auto;padding:20px;display:grid;grid-template-columns:minmax(280px,1fr) minmax(0,1.5fr);gap:18px;align-items:start}.panel{background:var(--paper);border:1px solid var(--rule);padding:18px;min-width:0}.panel h2{font-size:1.15rem;margin:0 0 8px}.panel h3{font-size:1rem;margin:18px 0 8px}.muted,.hint{color:var(--muted);font-size:.875rem}.hint{margin:0 0 12px}.field{display:block;font-weight:650;margin:12px 0 5px}textarea,input{border:1px solid #8ca2b3;width:100%;border-radius:3px;padding:10px;background:#f8fafc;color:var(--ink);font:14px/1.5 ui-monospace,Consolas,monospace}textarea{min-height:310px;resize:vertical;white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}button{font:inherit;border:1px solid var(--blue);background:white;color:var(--blue);font-weight:650;border-radius:3px;cursor:pointer;padding:9px 13px}button.primary{background:var(--blue);color:white}button:hover:not(:disabled){box-shadow:inset 0 0 0 1px currentColor}button:disabled{opacity:.5;cursor:not-allowed}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #c4791b;outline-offset:2px}.status{font-size:.875rem;padding:10px 12px;background:#f2f5f8;border-left:3px solid #7698ad;margin:12px 0 0;overflow-wrap:anywhere}.status[data-kind="error"]{border-color:#b84035;background:#fff1ef;color:#831e16}.status[data-kind="ok"]{border-color:#388461}.summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--rule);margin:12px 0}.summary>div{padding:10px;border-right:1px solid var(--rule)}.summary>div:last-child{border-right:0}.summary strong{display:block;font-size:1.4rem;color:var(--ink)}.summary span{font-size:.875rem;color:var(--muted)}.table-header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}.legend{font-size:.875rem;color:var(--muted);margin:10px 0}.legend b{color:#12526a}.wave{display:grid;grid-template-columns:44px minmax(0,1fr);border-top:1px solid var(--rule);min-height:64px}.wave:last-child{border-bottom:1px solid var(--rule)}.wave-index{font-family:ui-monospace,Consolas,monospace;font-weight:700;font-size:1.05rem;color:#526575;padding:12px 6px;background:#f4f7fa;text-align:center}.wave-body{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:8px 0 8px 10px;min-width:0}.unit{display:inline-flex;flex-direction:column;min-width:0;max-width:100%;border:1px solid var(--rule);padding:3px;background:white}.unit.cycle{border:1px dashed #ad6923;background:#fff7e8}.cycle-label{font-size:.78rem;color:#795017;padding:1px 5px 4px;font-weight:700}.module-list{display:flex;flex-wrap:wrap;gap:3px;min-width:0}.module{font:14px/1.5 ui-monospace,Consolas,monospace;border:0;background:#edf2f7;color:#314f67;padding:6px 9px;overflow-wrap:anywhere;max-width:100%}.module[aria-pressed="true"]{background:var(--ink);color:white;outline:2px solid var(--ink);outline-offset:1px}.module.changed:not([aria-pressed="true"]){color:#12526a;background:#d9ecf0;font-weight:700}.detail{border-left:3px solid var(--blue);background:#f4f7fa;padding:12px;margin-top:18px}.detail h3{margin:0 0 6px}.path{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:12px 0;min-width:0}.path span{overflow-wrap:anywhere;max-width:100%}.path-start,.path-node{padding:3px 7px;border:1px solid var(--rule);background:white;font-family:ui-monospace,Consolas,monospace;font-size:.875rem}.path-start{background:#d9ecf0}.path-arrow{color:#526575}.unaffected{display:flex;gap:6px;flex-wrap:wrap}.unaffected-module{font:14px/1.5 ui-monospace,Consolas,monospace;padding:4px 8px;background:#f0f2f3;border:1px solid #cfd6db;color:#485662;overflow-wrap:anywhere;max-width:100%}.warning{background:#fff7e8;color:#795017;padding:9px;border-left:3px solid #ad6923;overflow-wrap:anywhere}.notes{margin-top:16px;font-size:.875rem;color:#526575}.notes ul{padding-left:18px;margin:5px 0}.footer{max-width:1240px;margin:auto;padding:0 20px 20px;color:var(--muted);font-size:.875rem}[hidden]{display:none!important}@media(max-width:720px){.app{grid-template-columns:minmax(0,1fr);padding:12px;gap:12px}.top{padding:18px 16px}.top h1{font-size:1.7rem}.panel{padding:14px}.summary>div{padding:8px}.summary span{font-size:.82rem}.wave{grid-template-columns:34px minmax(0,1fr)}.wave-body{padding-left:7px}.footer{padding:0 12px 16px}}
+
+.module.changed{border-left:3px solid #3899b9}.module.changed[aria-pressed="true"]{border-left-color:#62c7e8}
+</style></head>
+<body>
+<header class="top"><h1>Build Reach</h1><p>Before rebuilding a modular application, see which parts are affected, in what order, and why.</p></header>
+<main class="app">
+<section class="panel" aria-labelledby="graph-heading">
+<h2 id="graph-heading">Dependency declarations</h2>
+<p class="hint">Each line declares a module and its prerequisites. A line without prerequisites ends in a colon. Use # for comments. Every prerequisite must also be declared.</p>
+<label class="field" for="graph">Module graph</label><textarea id="graph" spellcheck="false"></textarea>
+<label class="field" for="changes">Changed modules</label><input id="changes" placeholder="tokens, theme" spellcheck="false"><p class="hint">Separate changed names with commas.</p>
+<div class="actions"><button id="analyze" class="primary">Analyze rebuild</button><button id="restore">Restore sample</button></div>
+<p class="status" id="status" role="status" aria-live="polite"></p>
+<div class="notes"><strong>Planning assumptions</strong><ul><li>Unchanged prerequisites are available.</li><li>Groups in the same wave have no dependency on each other.</li><li>Cycles are flagged, not resolved. This tool never executes builds.</li></ul></div>
+</section>
+<section id="results" class="panel" aria-labelledby="result-heading" hidden>
+<div class="table-header"><h2 id="result-heading">Rebuild plan</h2><button id="export" disabled>Export JSON</button></div>
+<div class="summary"><div><strong id="affected-count"></strong><span>Affected modules</span></div><div><strong id="wave-count"></strong><span>Build waves</span></div><div><strong id="cycle-count"></strong><span>Affected cycles</span></div></div>
+<p class="legend"><b>Blue edge</b> = explicit change. Dashed group = cycle. Select a module to trace its cause.</p>
+<div id="waves" aria-label="Dependency-first rebuild waves"></div>
+<div class="detail"><h3 id="selected-module"></h3><p id="reason"></p><div id="path" class="path" aria-label="Cause path, change to affected module"></div></div>
+<h3>Left untouched</h3><div class="unaffected" id="unaffected"></div>
+<h3>Cycle review</h3><div id="warnings"></div>
+</section>
+</main>
+<footer class="footer">Offline synthetic planning prototype · AI-assisted code · No repository access or build execution</footer>
+<script>/* Build Reach: deterministic, bounded dependency-impact planning. */
+(function (root) {
+  'use strict';
+  const NAME = /^[a-zA-Z][a-zA-Z0-9_-]{0,39}$/;
+  const cmp = (a,b) => a < b ? -1 : a > b ? 1 : 0;
+  const sort = xs => [...xs].sort(cmp);
+  function parse(source) {
+    if (typeof source !== 'string' || source.length > 12000) throw Error('Graph must be text, up to 12,000 characters.');
+    const graph = new Map();
+    for (const [i,raw] of source.split(/\r?\n/).entries()) {
+      const line = raw.split('#')[0].trim();
+      if (!line) continue;
+      const m = line.match(/^([^:]+):([^:]*)$/);
+      if (!m) throw Error('Line '+(i+1)+': use module: dependency, dependency');
+      const name=m[1].trim(), deps=m[2].trim() ? m[2].split(',').map(s=>s.trim()) : [];
+      if(!NAME.test(name)||deps.some(d=>!NAME.test(d))) throw Error('Line '+(i+1)+': names must start with a letter and contain only letters, digits, _ or -.');
+      if(graph.has(name)) throw Error('Line '+(i+1)+': duplicate module '+name+'.');
+      if(new Set(deps).size!==deps.length) throw Error('Line '+(i+1)+': duplicate dependency.');
+      graph.set(name,sort(deps));
+    }
+    if(!graph.size||graph.size>100) throw Error('Declare 1 to 100 modules.');
+    for(const [name,deps] of graph) for(const dep of deps) if(!graph.has(dep)) throw Error(name+' depends on undeclared module '+dep+'.');
+    return new Map(sort(graph.keys()).map(k=>[k,graph.get(k)]));
+  }
+  function analyze(source, changedText) {
+    const graph=parse(source);
+    if(typeof changedText!=='string') throw Error('Enter changed modules.');
+    const changes=changedText.split(',').map(s=>s.trim());
+    if(!changes.length||changes.some(s=>!graph.has(s))) throw Error('Enter declared changed module names, separated by commas.');
+    const changed=sort(new Set(changes));
+    const names=[...graph.keys()];
+    const downstream=new Map(names.map(n=>[n,[]]));
+    for(const [n,deps] of graph) for(const d of deps) downstream.get(d).push(n);
+    for(const d of downstream.values()) d.sort(cmp);
+
+    // Multi-source BFS on reversed dependency edges records shortest concrete cause.
+    const paths=new Map(changed.map(n=>[n,[n]]));
+    const todo=[...changed];
+    for(let i=0;i<todo.length;i++){
+      const n=todo[i];
+      for(const d of downstream.get(n)) if(!paths.has(d)){
+        paths.set(d,[...paths.get(n),d]);todo.push(d);
+      }
+    }
+    // Tarjan: a component is the maximal mutually reachable group.
+    let index=0;
+    const seen=new Map(), low=new Map(), active=new Set(), stack=[], groups=[];
+    function visit(n){
+      seen.set(n,index); low.set(n,index++); stack.push(n); active.add(n);
+      for(const d of graph.get(n)){
+        if(!seen.has(d)){visit(d);low.set(n,Math.min(low.get(n),low.get(d)));}
+        else if(active.has(d)) low.set(n,Math.min(low.get(n),seen.get(d)));
+      }
+      if(low.get(n)===seen.get(n)){
+        const members=[];let d;
+        do {d=stack.pop();active.delete(d);members.push(d);} while(d!==n);
+        groups.push(sort(members));
+      }
+    }
+    names.forEach(n=>{if(!seen.has(n))visit(n);});
+    groups.sort((a,b)=>cmp(a[0],b[0]));
+    const groupOf=new Map();
+    groups.forEach((g,i)=>g.forEach(n=>groupOf.set(n,i)));
+    const groupRecord=g=>({members:g,cycle:g.length>1||graph.get(g[0]).includes(g[0])});
+    const cycles=groups.filter(g=>groupRecord(g).cycle).map(g=>({...groupRecord(g),affected:g.some(n=>paths.has(n))}));
+    // Collapsed DAG: only dependencies within the affected subgraph wait.
+    // Dependencies outside it are assumed already built and available.
+    const remaining=new Map();
+    groups.forEach((g,i)=>{
+      if(!paths.has(g[0])) return;
+      const deps=new Set();
+      for(const n of g) for(const d of graph.get(n)){
+        const j=groupOf.get(d);
+        if(j!==i&&paths.has(d)) deps.add(j);
+      }
+      remaining.set(i,deps);
+    });
+    const waves=[];
+    while(remaining.size){
+      const ready=[...remaining].filter(([,ds])=>!ds.size).map(([i])=>i);
+      if(!ready.length) throw Error('Internal error: collapsed graph must be acyclic.');
+      waves.push({wave:waves.length+1,groups:ready.map(i=>groupRecord(groups[i]))});
+      for(const i of ready) remaining.delete(i);
+      for(const deps of remaining.values()) for(const i of ready) deps.delete(i);
+    }
+    const impacted=names.filter(n=>paths.has(n)).map(module=>({module,changed:changed.includes(module),path:paths.get(module)}));
+    return {
+      schemaVersion:1,
+      graph:names.map(module=>({module,dependsOn:graph.get(module)})),
+      changed,impacted,unaffected:names.filter(n=>!paths.has(n)),cycles,waves,
+      assumptions:['Unchanged prerequisites are already built and available.','A wave is a dependency-order group, not a duration or build command.','Cycles are grouped for planning only; build feasibility is not guaranteed.']
+    };
+  }
+  const api={parse,analyze};
+  if(typeof module==='object'&&module.exports) module.exports=api;
+  else root.BuildReach=api;
+})(typeof globalThis!=='undefined'?globalThis:this);
+</script><script>'use strict';
+const sample = `# Document publisher — module: prerequisites
+tokens:
+lexer: tokens
+parser: lexer
+formatter: parser
+theme:
+styles: theme
+registry: plugins
+plugins: registry, tokens
+renderer: formatter, styles, registry
+templates: renderer
+preview: renderer
+bundle: templates
+docs:
+`;
+const el=id=>document.getElementById(id);
+const node=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
+let plan=null;
+function status(text,kind=''){el('status').textContent=text;el('status').dataset.kind=kind;}
+function render(){
+  el('results').hidden=false;el('export').disabled=false;
+  el('affected-count').textContent=plan.impacted.length+' / '+plan.graph.length;
+  el('wave-count').textContent=plan.waves.length;
+  el('cycle-count').textContent=plan.cycles.filter(g=>g.affected).length;
+  const output=el('waves');output.replaceChildren();
+  for(const wave of plan.waves){
+    const row=node('div',undefined,'wave');
+    row.append(node('div',String(wave.wave).padStart(2,'0'),'wave-index'));
+    const body=node('div',undefined,'wave-body');
+    for(const group of wave.groups){
+      const item=node('div',undefined,group.cycle?'unit cycle':'unit');
+      if(group.cycle)item.append(node('span','Cycle · grouped only','cycle-label'));
+      const modules=node('div',undefined,'module-list');
+      for(const name of group.members){
+        const b=node('button',name,plan.changed.includes(name)?'module changed':'module');
+        b.type='button';
+        b.setAttribute('aria-label','Explain '+name);
+        b.onclick=()=>explain(name);
+        modules.append(b);
+      }
+      item.append(modules);body.append(item);
+    }
+    row.append(body);output.append(row);
+  }
+  const out=el('unaffected');out.replaceChildren();
+  for(const name of plan.unaffected)out.append(node('span',name,'unaffected-module'));
+  if(!plan.unaffected.length)out.append(node('p','Every declared module is affected.'));
+  const warnings=el('warnings');warnings.replaceChildren();
+  if(!plan.cycles.length)warnings.append(node('p','No cycles declared.','muted'));
+  for(const g of plan.cycles)warnings.append(node('p',(g.affected?'Affected cycle: ':'Unaffected cycle: ')+g.members.join(', ')+' (mutually reachable; internal order unresolved).','warning'));
+  explain(plan.changed[0]);
+}
+function explain(name){
+  if(!plan)return;
+  const x=plan.impacted.find(i=>i.module===name);
+  if(!x)return;
+  el('selected-module').textContent=x.module;
+  el('path').replaceChildren();
+  x.path.forEach((part,i)=>{
+    if(i)el('path').append(node('span','→','path-arrow'));
+    el('path').append(node('span',part,i===0?'path-start':'path-node'));
+  });
+  el('reason').textContent=x.changed?'Explicitly marked changed.':x.path[0]+' changed; each following module directly depends on the previous one.';
+  for(const b of el('waves').querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.textContent===name));
+}
+function run(){
+  try {
+    plan=BuildReach.analyze(el('graph').value,el('changes').value);
+    render();status('Plan updated. Select a module for its cause.','ok');
+  } catch(error) {
+    plan=null;el('results').hidden=true;el('export').disabled=true;status(error.message,'error');
+  }
+}
+function dirty(){
+  plan=null;el('results').hidden=true;el('export').disabled=true;status('Inputs changed. Analyze to refresh the rebuild plan.');
+}
+function reset(){el('graph').value=sample;el('changes').value='tokens';run();}
+el('analyze').onclick=run;el('restore').onclick=reset;
+el('graph').addEventListener('input',dirty);el('changes').addEventListener('input',dirty);
+el('export').onclick=()=>{
+  if(!plan)return;
+  const b=new Blob([JSON.stringify(plan,null,2)+'\n'],{type:'application/json'});
+  const url=URL.createObjectURL(b), a=document.createElement('a');
+  a.href=url;a.download='build-reach-plan.json';document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+  status('Exported the current plan.','ok');
+};
+reset();
+</script>
+</body></html>
